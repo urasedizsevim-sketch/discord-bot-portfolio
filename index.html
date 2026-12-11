@@ -1,216 +1,507 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C0PXPX232H"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-C0PXPX232H');
-</script>
     <meta charset="UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UESLocker</title>
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
-    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
-     
+    <title>Uras | Custom Discord Bot Developer</title>
     <style>
+        :root {
+            --bg-primary: #1e1f22;
+            --bg-secondary: #2b2d31;
+            --bg-card: #313338;
+            --blurple: #5865F2;
+            --blurple-hover: #4752C4;
+            --green: #23a559;
+            --text-main: #f2f3f5;
+            --text-muted: #b5bac1;
+            --border: #3f4147;
+        }
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
-        body { 
-            font-family: Arial, sans-serif; 
-            font-size: 16px; 
-            line-height: 1.5;
-            padding: 15px; 
-            max-width: 500px; 
-            margin: 0 auto; 
-            background-color: #f4f4f9; 
-            color: #333;
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
         }
-        h2 {
-            text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-        textarea, input { 
-            width: 100%; 
-            margin-bottom: 12px; 
-            padding: 12px; 
-            font-size: 1rem; 
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            background-color: #fff;
-        }
-        textarea { 
-            height: 110px; 
-            resize: vertical;
-        }
-        .btn-group {
+
+        /* Navbar */
+        nav {
+            background-color: rgba(30, 31, 34, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+            justify-content: space-between;
+            align-items: center;
         }
-        button { 
-            flex: 1;
-            padding: 12px 10px; 
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--blurple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 5rem 1.5rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 span {
+            color: var(--blurple);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
             font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer; 
-            background-color: #007bff; 
-            color: white; 
-            border: none; 
-            border-radius: 6px; 
-            transition: background-color 0.2s ease;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-        button:hover { 
-            background-color: #0056b3; 
+
+        .btn-primary {
+            background-color: var(--blurple);
+            color: white;
         }
-        #sonuc { 
-            padding: 15px; 
-            background: #fff; 
-            border: 1px solid #ccc; 
+
+        .btn-primary:hover {
+            background-color: var(--blurple-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-card);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        /* Bot Showcase Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blurple);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            padding: 4px 10px;
             border-radius: 6px;
-            word-break: break-all; 
-            min-height: 60px;
-            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-link {
+            color: var(--blurple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Pricing / Packages */
+        .price-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--blurple);
+            position: relative;
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--blurple);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--green);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 999;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2.2s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.1rem; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <h2>UESLocker Encode-Decoder</h2>
-    
-    <textarea id="metinGirdisi" placeholder="Enter the text to be encoded or decoded here..."></textarea>
-    <input type="number" id="keyGirdisi" placeholder="Enter code Key(Just for decode)">
-    
-    <div class="btn-group">
-        <button py-click="sifrele_tiklandi">Encode</button>
-        <button py-click="coz_tiklandi">Decode</button>
-    </div>
+    <nav>
+        <a href="#" class="logo">Uras<span>.dev</span></a>
+        <div class="nav-links">
+            <a href="#projects">Bot Showcase</a>
+            <a href="#pricing">Packages</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 
-    <div id="sonuc">The result will appear here...</div>
+    <header>
+        <div class="status-badge">
+            <span class="status-dot"></span> Available for Custom Bot Commissions
+        </div>
+        <h1>Custom <span>Discord Bots</span> Built With Clean Python</h1>
+        <p class="subtitle">
+            I develop lightweight, fast, and reliable Discord bots featuring modern Slash Commands, interactive UI buttons, Embed cards, and live API integrations.
+        </p>
+        <div class="cta-group">
+            <button class="btn btn-primary" onclick="copyDiscord()">
+                Copy Discord: uras0402_95891
+            </button>
+            <a href="https://github.com" target="_blank" class="btn btn-secondary">
+                GitHub Profile
+            </a>
+        </div>
+    </header>
 
-    <py-config>
-    </py-config>
+    <section id="projects">
+        <h2 class="section-title">Featured Bot Showcase</h2>
+        <p class="section-desc">Real-world examples of clean UI, fast execution, and zero-bloat architecture.</p>
 
-    <script type="py">
-        from pyscript import document
-        import random
+        <div class="grid">
+            <!-- Bot 1 -->
+            <div class="card">
+                <img src="./demo.gif" alt="Economy Bot Preview" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Economy & Currency Bot</h3>
+                    <p class="card-text">
+                        Real-time crypto and fiat currency converter integrated with live APIs and lightweight JSON balance tracking.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">discord.py</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">JSON Storage</span>
+                    </div>
+                    <a href="#" class="card-link">View Source on GitHub →</a>
+                </div>
+            </div>
 
-        listA = {
-            "A": 1, "B": 2, "C": 3, "Ç": 4, "D": 5, "E": 6, "F": 7, "G": 8, "Ğ": 9,
-            "H": 10, "I": 11, "İ": 12, "J": 13, "K": 14, "L": 15, "M": 16, "N": 17,
-            "O": 18, "Ö": 19, "P": 20, "R": 21, "S": 22, "Ş": 23, "T": 24, "U": 25,
-            "Ü": 26, "V": 27, "Y": 28, "Z": 29, " ": 30, "!": 31, "'": 32, "^": 33,
-            "+": 34, "%": 35, "&": 36, "/": 37, "(": 38, ")": 39, "=": 40, "*": 41,
-            "?": 42, "-": 43, "_": 44, "|": 45, ",": 46, ".": 47, ":": 48, ";": 49,
-            "@": 50, "<": 51, ">": 52, "#": 53, "$": 54, "{": 55, "[": 56, "]": 57,
-            "}": 58, "~": 59,
+            <!-- Bot 2 -->
+            <div class="card">
+                <img src="./demo2.gif" alt="Welcome Bot Preview" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Welcome & Goodbye Bot</h3>
+                    <p class="card-text">
+                        Automated member greeting and farewell system featuring dynamic placeholders, smart channel fallback, and test commands.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Slash Commands</span>
+                        <span class="tag">Embed UI</span>
+                        <span class="tag">Gateway Intents</span>
+                    </div>
+                    <a href="#" class="card-link">View Source on GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Bot 3 -->
+            <div class="card">
+                <img src="./demo3.gif" alt="Poll Bot Preview" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Interactive Poll Bot</h3>
+                    <p class="card-text">
+                        Button-based server voting system with live embed updates, vote switching, and persistent JSON state across restarts.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Interactive Buttons</span>
+                        <span class="tag">Persistent Views</span>
+                        <span class="tag">JSON</span>
+                    </div>
+                    <a href="#" class="card-link">View Source on GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="section-title">Commission Packages</h2>
+        <p class="section-desc">Full .py source code + step-by-step setup guide included with every order. (Hosting not included)</p>
+
+        <div class="grid">
+            <div class="price-card">
+                <h3>Basic Utility Bot</h3>
+                <div class="price">$15</div>
+                <ul class="feature-list">
+                    <li>Up to 3 Custom Slash Commands</li>
+                    <li>Clean Embed UI Cards</li>
+                    <li>Basic Moderation / Utility Logic</li>
+                    <li>Full Source Code & Setup Guide</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="copyDiscord()">Message on Discord</button>
+            </div>
+
+            <div class="price-card featured">
+                <span class="badge-popular">MOST POPULAR</span>
+                <h3>Standard API & UI Bot</h3>
+                <div class="price">$30</div>
+                <ul class="feature-list">
+                    <li>Up to 7 Custom Commands</li>
+                    <li>Interactive Buttons & Menus</li>
+                    <li>Live API Integration (Crypto, Weather, etc.)</li>
+                    <li>Local JSON Data Storage</li>
+                </ul>
+                <button class="btn btn-primary" onclick="copyDiscord()">Message on Discord</button>
+            </div>
+
+            <div class="price-card">
+                <h3>Advanced Custom System</h3>
+                <div class="price">$60</div>
+                <ul class="feature-list">
+                    <li>Up to 15 Custom Commands</li>
+                    <li>Full Economy, Ticket, or Poll Systems</li>
+                    <li>Persistent Views (Survives Restarts)</li>
+                    <li>Priority Delivery & Clean Architecture</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="copyDiscord()">Message on Discord</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Ready to build your custom Discord bot? Reach out directly on Discord: <strong>uras0402_95891</strong></p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">© 2026 Uras. Built with clean HTML, CSS & JS.</p>
+    </footer>
+
+    <div id="toast">Discord username copied to clipboard!</div>
+
+    <script>
+        function copyDiscord() {
+            navigator.clipboard.writeText("uras0402_95891");
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
         }
-
-        ters_listA = {v: k for k, v in listA.items()}
-
-        def ues_sifrele(metin):
-            metin = metin.upper().replace("i", "İ").replace("ı", "I")
-            tuz_anahtari = random.randint(100, 999)
-            sifreli_liste = []
-            for sira, harf in enumerate(metin):
-                if harf in listA:
-                    orijinal_deger = listA[harf]
-                    karmasik_sayi = (orijinal_deger * (sira + 1)) + tuz_anahtari + (orijinal_deger ** 2)
-                    sifreli_liste.append(str(karmasik_sayi))
-            sifreli_metin = "x".join(sifreli_liste)
-            return sifreli_metin, tuz_anahtari
-
-        def ues_sifre_coz(sifreli_girdi, tuz_anahtari):
-            sifreli_girdi = sifreli_girdi.strip()
-            parcalar = sifreli_girdi.split("x")
-            cozulen_harfler = []
-            for sira, parca in enumerate(parcalar):
-                if parca.isdigit():
-                    karmasik_sayi = int(parca)
-                    bulundu = False
-                    for muhtemel_deger in range(1, 60):
-                        test_sayisi = (muhtemel_deger * (sira + 1)) + int(tuz_anahtari) + (muhtemel_deger ** 2)
-                        if test_sayisi == karmasik_sayi:
-                            if muhtemel_deger in ters_listA:
-                                cozulen_harfler.append(ters_listA[muhtemel_deger])
-                                bulundu = True
-                                break
-                    if not bulundu:
-                        cozulen_harfler.append("?")
-            return "".join(cozulen_harfler)
-
-        def sifrele_tiklandi(event):
-            girdi = document.getElementById("metinGirdisi").value
-            if not girdi:
-                document.getElementById("sonuc").innerHTML = "Please enter the text to be encrypted!"
-                return
-            sifreli_metin, anahtar = ues_sifrele(girdi)
-            cikis_metni = f"<b>UESLocker:</b> {sifreli_metin} <br><br> <b>UESLocker(key):</b> {anahtar}"
-            document.getElementById("sonuc").innerHTML = cikis_metni
-
-        def coz_tiklandi(event):
-            girdi = document.getElementById("metinGirdisi").value
-            anahtar = document.getElementById("keyGirdisi").value
-            if not girdi or not anahtar:
-                document.getElementById("sonuc").innerHTML = "Error: You must enter both the text and the Key value to decrypt!"
-                return
-            cozulmus_metin = ues_sifre_coz(girdi, anahtar)
-            document.getElementById("sonuc").innerHTML = f"<b>Decoded text:</b> {cozulmus_metin}"
     </script>
-
-<!-- Çerez (Cookie) Uyarısı Banner'ı (Açık Tema) -->
-<div id="cookie-banner" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background-color: #ffffff; color: #333333; padding: 15px; text-align: center; border-top: 1px solid #e0e0e0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 9999; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px;">
-  <span>Our website uses cookies to analyze information and improve your experience. For details, please see below You can review the <a href="#" id="open-privacy" style="color: #0066cc; text-decoration: underline;">Privacy Policy</a></span>
-  <button id="accept-cookies" style="background-color: #2563eb; color: #ffffff; border: none; padding: 8px 18px; margin-left: 15px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">I understand.</button>
-</div>
-
-<!-- Gizlilik Politikası Açılır Penceresi (Açık Tema) -->
-<div id="privacy-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); z-index: 10000; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <div style="background-color: #ffffff; color: #1f2937; width: 90%; max-width: 580px; max-height: 80vh; overflow-y: auto; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); position: relative; border: 1px solid #e5e7eb;">
-    <h3 style="margin-top: 0; color: #111827; font-size: 20px; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px;">Privacy Policy</h3>
-    <p style="font-size: 14px; line-height: 1.6; color: #4b5563;">This website (urasedizsevim.org) uses the <strong>Google Analytics</strong> service to analyze visitors' site usage experience.</p>
-    <p style="font-size: 14px; line-height: 1.6; color: #4b5563;">Google Analytics places cookies on your device to help us understand site traffic and usage patterns. The data collected is anonymous and is not used to directly identify you personally.</p>
-    <p style="font-size: 14px; line-height: 1.6; color: #4b5563;">To learn more about how Google processes data, you can visit the <a href="https://www.google.com/policies/privacy/partners/" target="_blank" style="color: #2563eb; text-decoration: underline;">Google Privacy & Terms</a> </p>
-    <button id="close-privacy" style="background-color: #f3f4f6; color: #374151; border: 1px solid #d1d5db; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; margin-top: 10px;">Close</button>
-  </div>
-</div>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const cookieBanner = document.getElementById("cookie-banner");
-    const acceptBtn = document.getElementById("accept-cookies");
-    const privacyModal = document.getElementById("privacy-modal");
-    const openPrivacy = document.getElementById("open-privacy");
-    const closePrivacy = document.getElementById("close-privacy");
-
-
-    if (!localStorage.getItem("cookiesAccepted")) {
-      cookieBanner.style.display = "block";
-    }
-
- 
-    acceptBtn.addEventListener("click", function () {
-      localStorage.setItem("cookiesAccepted", "true");
-      cookieBanner.style.display = "none";
-    });
-
-
-    openPrivacy.addEventListener("click", function (e) {
-      e.preventDefault();
-      privacyModal.style.display = "flex";
-    });
-
-
-    closePrivacy.addEventListener("click", function () {
-      privacyModal.style.display = "none";
-    });
-  });
-</script>
 </body>
 </html>
- 
