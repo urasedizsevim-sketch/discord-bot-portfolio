@@ -1,20 +1,42 @@
-# UESLocker
+# Personal Portfolio & Discord Bot Showcase
 
-## About the Project
-UESLocker is a fast, secure, and user-friendly web-based utility designed for text encoding and decoding. Engineered with a focus on privacy and performance, the application operates entirely on the client side, ensuring that no sensitive data is transmitted to or stored on any external servers. The project is hosted via GitHub Pages and optimized for a seamless experience across all device sizes.
+A clean, responsive, single-page developer portfolio website built with pure HTML, CSS, and JavaScript. Designed with a modern Discord-inspired dark UI to showcase custom Python Discord bots, live GIF demos, commission packages, and instant contact actions.
 
-## Key Features
-* Reliable text encoding and decoding operations.
-* Secure client-side architecture (zero server-side data processing).
-* Fully responsive layout tailored for mobile, tablet, and desktop environments.
-* Minimalist, lightweight, and intuitive user interface.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-blue?style=flat-square&logo=github)
 
-## Live Demo
-You can access the live version of the project here: [urasedizsevim.org](https://urasedizsevim.org)
+---
 
-## Installation and Setup
-As a static web application built with HTML, CSS, and JavaScript, UESLocker requires no backend configuration, server hosting, or build processes. To run the project locally:
+## Features
 
-1. Clone this repository to your local machine:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/encode-decoder.git
+- **Discord-Inspired Dark UI:** Styled with Discord's signature dark palette, Blurple accents, and responsive grid cards.
+- **Interactive Bot Showcase:** Displays featured Discord bot projects alongside live GIF previews (`demo.gif`, `demo2.gif`, `demo3.gif`), tech tags, and direct repository links.
+- **Commission Packages:** Clean three-tier pricing layout highlighting deliverables, features, and clear terms.
+- **One-Click Discord Copy:** Built-in JavaScript clipboard integration with a smooth toast notification for instant client inquiries.
+- **Zero Dependencies:** Lightweight static architecture ready for instant hosting on GitHub Pages with no build tools required.
+
+---
+
+## Tech Stack
+
+- **Structure:** Semantic HTML5
+- **Styling:** Custom CSS3 (CSS Variables, Flexbox, CSS Grid, Keyframe Animations)
+- **Interactivity:** Vanilla JavaScript (Clipboard API)
+- **Hosting:** GitHub Pages
+
+---
+
+## Live Site
+
+- **Portfolio:** [Visit Live Website](https://kullaniciadin.github.io)
+
+---
+
+## Custom Bot Commissions
+
+Looking for a custom Discord bot tailored for your server, community, or business?  
+Feel free to reach out for custom development inquiries.
+
+- **Discord:** `uras0402_95891`
